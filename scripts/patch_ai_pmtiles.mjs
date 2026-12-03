@@ -193,8 +193,12 @@ async function patchCityStyle(s3, city, style) {
       if (le.runLength === 0) continue;
       for (let i = 0; i < le.runLength; i++) {
         const [z, x, y] = tileIdToZxy(le.tileId + i);
-        const res = await pm.getZxy(z, x, y);
-        if (res?.data) tileMap.set(`${z}/${x}/${y}`, { z, x, y, data: Buffer.from(res.data) });
+        try {
+          const res = await pm.getZxy(z, x, y);
+          if (res?.data) tileMap.set(`${z}/${x}/${y}`, { z, x, y, data: Buffer.from(res.data) });
+        } catch (err) {
+          console.warn(`  [SKIP TILE] ${z}/${x}/${y}: ${err?.code || err?.message || err}`);
+        }
       }
     }
   }
