@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-save --no-audit --no-fund sharp pmtiles @aws-sdk/client-s3 @aws-sdk/node-http-handler
+      - run: npm install --no-save --no-audit --no-fund sharp pmtiles @aws-sdk/client-s3
       - id: plan
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -74,7 +74,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-save --no-audit --no-fund sharp pmtiles @aws-sdk/client-s3 @aws-sdk/node-http-handler
+      - run: npm install --no-save --no-audit --no-fund sharp pmtiles @aws-sdk/client-s3
       - name: Patch ${{ matrix.job.city }}/${{ matrix.job.style }} (${{ matrix.job.count }} AI tiles)
         run: node scripts/patch_ai_pmtiles.mjs --city "${{ matrix.job.city }}" --style "${{ matrix.job.style }}"
-

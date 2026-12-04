@@ -15,7 +15,6 @@ import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { S3Client, GetObjectCommand, PutObjectCommand, HeadObjectCommand, ListObjectsV2Command, CopyObjectCommand } from "@aws-sdk/client-s3";
-import { NodeHttpHandler } from "@aws-sdk/node-http-handler";
 import { FileSource, PMTiles, tileIdToZxy } from "pmtiles";
 import { verifyPmtilesV3, writePmtilesV3 } from "./lib/pmtiles_v3_writer.mjs";
 
@@ -42,7 +41,6 @@ function makeS3() {
     region: "auto",
     endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
     credentials: { accessKeyId, secretAccessKey },
-    requestHandler: new NodeHttpHandler({ noOpDecompression: true }),
   });
 }
 
